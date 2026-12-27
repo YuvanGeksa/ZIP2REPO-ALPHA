@@ -1,0 +1,139 @@
+{
+  "character": "Clawd",
+  "style": "orange 2D pixel-art crab",
+  "expressions": {
+    "idle": {
+      "path": "expressions/idle.png",
+      "available": true
+    },
+    "happy": {
+      "path": "expressions/happy.png",
+      "available": true
+    },
+    "curious": {
+      "path": "expressions/curious.png",
+      "available": true
+    },
+    "thinking": {
+      "path": "expressions/thinking.png",
+      "available": true
+    },
+    "working": {
+      "path": "expressions/working.png",
+      "available": true
+    },
+    "excited": {
+      "path": "expressions/excited.png",
+      "available": true
+    },
+    "confused": {
+      "path": "expressions/confused.png",
+      "available": true
+    },
+    "sad": {
+      "path": "expressions/sad.png",
+      "available": true
+    },
+    "talking": {
+      "path": "expressions/talking.png",
+      "available": true
+    },
+    "success": {
+      "path": "expressions/success.png",
+      "available": true
+    },
+    "error": {
+      "path": "expressions/error.png",
+      "available": true
+    },
+    "sleeping": {
+      "path": "expressions/sleeping.png",
+      "available": true
+    }
+  },
+  "animations": {
+    "idle": {
+      "path": "animations/idle/{frame}.png",
+      "available_frames": 4,
+      "required_frames": 3,
+      "loop": true,
+      "source": "provided frame sequence"
+    },
+    "talking": {
+      "path": "animations/talking/{frame}.png",
+      "available_frames": 3,
+      "required_frames": 3,
+      "loop": true,
+      "source": "provided frame sequence"
+    },
+    "thinking": {
+      "path": "animations/thinking/{frame}.png",
+      "available_frames": 4,
+      "required_frames": 3,
+      "loop": true,
+      "source": "provided frame sequence"
+    },
+    "working": {
+      "path": "animations/working/{frame}.png",
+      "available_frames": 4,
+      "required_frames": 3,
+      "loop": true,
+      "source": "generated sprite sequence reviewed against Clawd character reference"
+    },
+    "walking": {
+      "path": "animations/walking/{frame}.png",
+      "available_frames": 3,
+      "required_frames": 4,
+      "loop": true,
+      "source": "provided frame sequence"
+    },
+    "bounce": {
+      "path": "animations/bounce/{frame}.png",
+      "available_frames": 4,
+      "required_frames": 4,
+      "loop": false,
+      "source": "provided frame sequence"
+    },
+    "spin": {
+      "path": "animations/spin/{frame}.png",
+      "available_frames": 4,
+      "required_frames": 4,
+      "loop": false,
+      "source": "provided frame sequence"
+    },
+    "excited": {
+      "path": "animations/excited/{frame}.png",
+      "available_frames": 4,
+      "required_frames": 4,
+      "loop": false,
+      "source": "generated sprite sequence reviewed against Clawd character reference"
+    },
+    "success": {
+      "path": "animations/success/{frame}.png",
+      "available_frames": 4,
+      "required_frames": 4,
+      "loop": false,
+      "source": "generated sprite sequence reviewed against Clawd character reference"
+    },
+    "error": {
+      "path": "animations/error/{frame}.png",
+      "available_frames": 4,
+      "required_frames": 3,
+      "loop": false,
+      "source": "generated sprite sequence reviewed against Clawd character reference"
+    }
+  },
+  "missing_animations": {
+    "walking": {
+      "required_frames": 4,
+      "available_frames": 3,
+      "note": "Three source frames are available; fourth frame is still missing."
+    }
+  },
+  "notes": [
+    "All expression PNGs are retained as individual static assets.",
+    "Generated frame sequences use a shared 4-frame canvas and cleaned alpha to remove translucent backdrop glow.",
+    "No sequence is created by duplicating or translating a single static expression.",
+    "Walking still has three genuine frames and does not yet meet the four-frame PRD minimum."
+  ]
+}

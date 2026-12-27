@@ -1,0 +1,11 @@
+{
+  "name": "zip2repo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive GitHub repository uploader with ZIP extraction and Clawd assistant",
+  "scripts": {
+    "test": "node test.js",
+    "check": "node --check api/auth.js && node --check api/github.js && node --check api/chat.js && node --check public/app.js && node --check public/oauth-callback.js && node --check public/mascot.js && node --check public/chat.js"
+  }
+}

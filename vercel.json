@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/github.js": { "maxDuration": 60 },
+    "api/chat.js": { "maxDuration": 30 },
+    "api/auth.js": { "maxDuration": 30 }
+  }
+}

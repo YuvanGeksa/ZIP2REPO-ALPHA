@@ -1,0 +1,77 @@
+@media (min-width: 720px) {
+  .hero { min-height: 263px; }
+  .mascot-stage { flex-basis: 190px; }
+  #pet { width: 146px; height: 136px; }
+  .workspace-primary { gap: 20px; }
+  .workspace-secondary { position: sticky; top: 82px; }
+  .preview-panel { min-height: 400px; }
+  .file-tree { max-height: min(48vh, 470px); }
+  .commit-panel .panel-body { padding-bottom: 19px; }
+  .dock-caption { padding-left: 3px; }
+}
+
+@media (max-width: 719px) {
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .topbar { padding-right: 16px; padding-left: 16px; }
+  .topbar-inner { gap: 10px; }
+  .privacy-note { display: none; }
+  .topbar-actions { gap: 8px; }
+  .button-connect { min-height: 38px; padding: 0 13px; font-size: 11px; }
+  #main { width: min(calc(100% - 28px), 560px); }
+  .hero { min-height: 206px; gap: 6px; padding: 27px 0 18px; }
+  .hero-copy { flex: 1; }
+  .eyebrow { margin-bottom: 10px; font-size: 8px; }
+  h1 { font-size: clamp(29px, 8.2vw, 38px); }
+  .hero-description { max-width: 355px; margin: 10px 0 13px; font-size: 11px; }
+  .hero-status { gap: 8px; padding: 9px 11px; }
+  #status { font-size: 10px; }
+  .mascot-stage { flex-basis: 100px; min-height: 145px; }
+  #pet { width: 100px; height: 105px; padding: 2px; }
+  .mascot-caption { bottom: 0; font-size: 8px; }
+  .sparkle-one { top: 13px; right: 1px; font-size: 17px; }
+  .sparkle-two { bottom: 22px; left: -1px; font-size: 22px; }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 14px; }
+  .workspace-primary, .workspace-secondary { gap: 14px; }
+  .panel { border-radius: 21px; }
+  .panel-heading { padding: 16px 16px 13px; }
+  .panel-body { padding: 0 16px 17px; }
+  .connected-account { margin-bottom: 14px; }
+  .fields-two { gap: 9px; }
+  .text-control { min-height: 45px; }
+  .pick { min-height: 172px; }
+  .preview-summary { margin-right: 15px; margin-left: 15px; }
+  .file-tree { min-height: 185px; max-height: 42vh; margin-right: 10px; margin-left: 10px; }
+  .tree-empty { min-height: 170px; }
+  .warning-box { margin-right: 10px; margin-left: 10px; }
+  .dock { padding: 9px 14px calc(9px + env(safe-area-inset-bottom)); }
+  .dock-inner { justify-content: center; }
+  .dock-caption { display: none; }
+  .dock-actions { display: block; width: 100%; }
+  .dock-actions .button { display: flex; width: 100%; min-width: 0; min-height: 48px; }
+  .progress-label { display: block; max-width: none; margin: 0 0 5px; font-size: 9px; text-align: center; }
+  .dock-actions progress { display: block; width: 100%; margin: 0 0 7px; }
+  .sheet-dialog { width: 100%; max-width: none; max-height: min(90dvh, 760px); margin: auto auto 0; padding: 15px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; border-bottom: 0; }
+  .dialog-handle { display: block; }
+  #log { height: min(34dvh, 280px); }
+}
+
+@media (max-width: 390px) {
+  .brand > span { font-size: 14px; }
+  .brand small { font-size: 9px; }
+  .brand img { width: 32px; height: 32px; }
+  .hero { min-height: 198px; }
+  .mascot-stage { flex-basis: 86px; }
+  #pet { width: 88px; height: 96px; }
+  .fields-two { grid-template-columns: minmax(0, 1fr); }
+  .field-hint { margin-top: 7px; }
+  .account-state { font-size: 8px; }
+}
+
+@media (min-width: 1100px) {
+  .workspace-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; }
+  .workspace-primary, .workspace-secondary { gap: 24px; }
+  .hero { min-height: 282px; }
+  .hero-description { font-size: 15px; }
+  .preview-panel { min-height: 435px; }
+  .file-tree { max-height: 490px; }
+}

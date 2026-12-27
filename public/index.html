@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EAFBF4">
+  <meta name="description" content="Unggah proyek ZIP, file, atau folder langsung ke GitHub Repository dengan struktur direktori tetap utuh.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>ZIP2REPO — Your project, one commit away</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="ZIP2REPO beranda">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span>ZIP2REPO<small>Ship your project, simply.</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="privacy-note"><span class="privacy-dot"></span> Ekstraksi ZIP di browser</span>
+        <button id="conn" class="button button-connect" type="button">Hubungkan GitHub</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> GITHUB PROJECT UPLOADER</p>
+        <h1 id="hero-title">Your project.<br><span>One commit away.</span></h1>
+        <p class="hero-description">Pindahkan seluruh proyek ke GitHub tanpa repot membuat folder dan mengunggah file satu per satu.</p>
+        <div class="hero-status">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <p id="status" role="status" aria-live="polite">Halo! Hubungkan GitHub, lalu pilih proyek yang ingin kamu unggah.</p>
+        </div>
+      </div>
+      <div class="mascot-stage" aria-label="Clawd, pendamping ZIP2REPO">
+        <button id="pet" type="button" aria-label="Buka chat dengan Clawd" title="Tanya Clawd">
+          <img id="clawd" src="mascot/expressions/idle.png" alt="Clawd si kepiting pixel-art">
+          <span class="mascot-sparkle sparkle-one" aria-hidden="true">✦</span>
+          <span class="mascot-sparkle sparkle-two" aria-hidden="true">·</span>
+        </button>
+        <span class="mascot-caption">Need a hand? Ask Clawd.</span>
+      </div>
+      <span id="home" aria-hidden="true"></span>
+    </section>
+
+    <div class="workspace-grid">
+      <div class="workspace-primary">
+        <section class="panel destination-panel" aria-labelledby="destination-title">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div><h2 id="destination-title">Pilih tujuan</h2><p>Tentukan repository dan lokasi file.</p></div>
+            <span class="panel-icon" aria-hidden="true">⌘</span>
+          </div>
+          <div class="panel-body">
+            <div class="connected-account">
+              <span class="github-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              </span>
+              <div class="account-copy"><span class="field-label">AKUN GITHUB</span><strong id="who">Belum terhubung</strong></div>
+              <span class="account-state" id="account-state">Disconnected</span>
+            </div>
+            <label class="field-label" for="q">CARI REPOSITORY</label>
+            <input id="q" class="text-control search-control" type="search" placeholder="Cari nama repository…" autocomplete="off">
+            <label class="field-label" for="repo">REPOSITORY TUJUAN</label>
+            <div class="select-wrap"><select id="repo" class="text-control" aria-label="Pilih repository"><option value="">Pilih repository GitHub</option></select></div>
+            <button id="more" class="button button-subtle button-more" type="button" hidden>Muat repository lainnya</button>
+            <div class="fields-two">
+              <div class="field-block">
+                <label class="field-label" for="branch">BRANCH</label>
+                <div class="select-wrap"><select id="branch" class="text-control" aria-label="Pilih branch"><option value="">Pilih branch</option></select></div>
+              </div>
+              <div class="field-block">
+                <label class="field-label" for="dest">FOLDER TUJUAN</label>
+                <input id="dest" class="text-control" type="text" placeholder="root / src / website" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <p class="field-hint">Gunakan <code>/</code> untuk root repository, atau tulis folder tujuan seperti <code>website/</code>.</p>
+          </div>
+        </section>
+
+        <section class="panel upload-panel src" aria-labelledby="upload-title">
+          <div class="panel-heading">
+            <span class="step-number">02</span>
+            <div><h2 id="upload-title">Tambahkan proyek</h2><p>ZIP, beberapa file, atau satu folder penuh.</p></div>
+            <span class="panel-icon" aria-hidden="true">↥</span>
+          </div>
+          <div class="panel-body">
+            <div class="seg" role="radiogroup" aria-label="Sumber upload">
+              <label><input type="radio" name="source" id="t1" checked><span>ZIP Archive</span></label>
+              <label><input type="radio" name="source" id="t2"><span>File</span></label>
+              <label><input type="radio" name="source" id="t3"><span>Folder</span></label>
+            </div>
+            <label id="drop" class="pick drop-zone" for="zip">
+              <span class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 21V5m0 0-6 6m6-6 6 6M6 21v5h20v-5"/></svg></span>
+              <strong>Drop ZIP kamu di sini</strong>
+              <span class="pick-description">atau <u>pilih file dari perangkat</u></span>
+              <span class="file-limit">ZIP maksimal 30 MB · 500 file · 50 MB hasil ekstraksi</span>
+              <input id="zip" type="file" accept=".zip,application/zip">
+            </label>
+            <label id="p2" class="pick drop-zone" for="files">
+              <span class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 21V5m0 0-6 6m6-6 6 6M6 21v5h20v-5"/></svg></span>
+              <strong>Pilih beberapa file</strong>
+              <span class="pick-description">File yang dipilih akan ditambahkan ke daftar saat ini.</span>
+              <span class="file-limit">Maksimal 3 MB per file · 50 MB total</span>
+              <input id="files" type="file" multiple>
+            </label>
+            <label id="p3" class="pick drop-zone" for="dir">
+              <span class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3.5 9.5h10l3 3h12v13h-25z"/></svg></span>
+              <strong>Pilih folder proyek</strong>
+              <span class="pick-description">Struktur folder dipertahankan jika browser mendukungnya.</span>
+              <span class="file-limit">Di beberapa browser mobile, folder picker tidak tersedia.</span>
+              <input id="dir" type="file" webkitdirectory directory multiple>
+            </label>
+            <div class="upload-footnote"><span class="secure-icon" aria-hidden="true">⌑</span> File diekstrak dan disiapkan di browser. Isi file tidak dikirim ke Clawd AI.</div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="workspace-secondary">
+        <section id="preview" class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="panel-heading">
+            <span class="step-number">03</span>
+            <div><h2 id="preview-title">Preview proyek</h2><p>Lihat apa yang akan masuk ke repository.</p></div>
+          </div>
+          <div class="preview-summary"><span id="sum">Belum ada file dipilih</span><span class="preview-badge">LOCAL PREVIEW</span></div>
+          <div id="tree" class="file-tree" aria-live="polite">
+            <div class="tree-empty"><span class="empty-folder" aria-hidden="true">▱</span><strong>Belum ada proyek</strong><small>Struktur file akan tampil di sini setelah kamu memilih ZIP, file, atau folder.</small></div>
+          </div>
+          <div id="warn" class="warning-box" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel commit-panel" aria-labelledby="commit-title">
+          <div class="panel-heading panel-heading-compact">
+            <span class="step-number">04</span>
+            <div><h2 id="commit-title">Siap dipublikasikan?</h2><p>Periksa dulu, lalu buat commit.</p></div>
+          </div>
+          <div class="panel-body">
+            <label class="field-label" for="msg">PESAN COMMIT</label>
+            <input id="msg" class="text-control" type="text" value="Upload project via ZIP2REPO" maxlength="500">
+            <div id="result" aria-live="polite"></div>
+            <p class="commit-hint">File yang sudah ada tidak akan ditimpa tanpa persetujuanmu.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="dock">
+    <div class="dock-inner">
+      <div class="dock-caption"><span class="dock-lock" aria-hidden="true">◈</span><span>Periksa perubahan sebelum commit</span></div>
+      <div class="dock-actions">
+        <span id="progress-label" class="progress-label" aria-live="polite"></span>
+        <progress id="bar" max="1" value="0" hidden></progress>
+        <button id="check" class="button button-primary" type="button" disabled><span class="button-symbol" aria-hidden="true">⌕</span> Periksa konflik</button>
+        <button id="pub" class="button button-primary" type="button" hidden><span class="button-symbol" aria-hidden="true">↗</span> Lanjut publikasi</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="chat" class="sheet-dialog chat-dialog" aria-labelledby="chat-title">
+    <div class="dialog-handle" aria-hidden="true"></div>
+    <div class="chead"><div class="clawd-title"><span class="clawd-avatar">♋</span><span><b id="chat-title">Clawd</b><small>ZIP2REPO assistant</small></span></div><form method="dialog"><button class="button button-quiet plain" type="submit">Tutup</button></form></div>
+    <p id="mode" class="chat-mode">Bantuan lokal siap</p>
+    <div id="log" aria-live="polite" aria-relevant="additions text"><p class="bot">Halo! Aku Clawd. Ada yang bisa kubantu tentang ZIP, repository, atau proses publish?</p></div>
+    <form id="f" class="chat-form">
+      <label class="sr-only" for="ask">Pesan untuk Clawd</label>
+      <input id="ask" maxlength="1000" placeholder="Tanya sesuatu ke Clawd…" autocomplete="off">
+      <button class="button button-primary" type="submit">Kirim</button>
+    </form>
+    <details class="voice-settings"><summary>Pengaturan Clawd</summary>
+      <label class="row">Ucapan suara <input type="checkbox" id="tts" role="switch"></label>
+      <label class="row">Volume <input type="range" id="vol" min="0" max="1" step=".1"></label>
+      <label class="row">Gerakan Clawd <input type="checkbox" id="roam" role="switch" checked></label>
+    </details>
+  </dialog>
+
+  <dialog id="sheet" class="sheet-dialog publish-dialog" aria-labelledby="publish-title">
+    <div class="dialog-handle" aria-hidden="true"></div>
+    <div class="publish-kicker">FINAL CHECK</div>
+    <h3 id="publish-title">Publikasikan proyek?</h3>
+    <p id="info" class="publish-info"></p>
+    <div id="conf" class="conflict-list"></div>
+    <div id="sens" class="sensitive-list"></div>
+    <label id="owl" class="overwrite-option" hidden><span><b>Timpa file yang sudah ada</b><small>File yang terdeteksi konflik akan diganti dengan versi dari proyek ini.</small></span><input type="checkbox" id="ow" role="switch"></label>
+    <button id="go" class="button button-primary button-publish" type="button">Konfirmasi &amp; publikasikan</button>
+    <form method="dialog"><button class="button button-quiet plain" type="submit">Batal</button></form>
+  </dialog>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="mascot.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="chat.js"></script>
+</body>
+</html>
